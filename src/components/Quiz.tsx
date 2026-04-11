@@ -6,6 +6,24 @@ import { Progress } from "@/components/ui/progress";
 
 const questions = [
   {
+    q: "Qual é sua relação com a criança?",
+    options: [
+      "Mãe",
+      "Pai",
+      "Familiar",
+      "Cuidador(a) / Profissional",
+    ],
+  },
+  {
+    q: "Qual a idade da criança?",
+    options: [
+      "0 a 3 anos",
+      "4 a 6 anos",
+      "7 a 10 anos",
+      "11 anos ou mais",
+    ],
+  },
+  {
     q: "Seu filho(a) com TEA usa palavras para se comunicar?",
     options: [
       "Não fala nenhuma palavra",
