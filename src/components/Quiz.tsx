@@ -118,36 +118,63 @@ export default function Quiz() {
 
   if (step === "landing") {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-lg w-full text-center space-y-8"
-        >
-          <div className="mx-auto w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center">
-            <Eye className="w-10 h-10 text-primary" />
-          </div>
+      <div className="min-h-screen flex items-center justify-center px-4 overflow-hidden">
+        <div className="max-w-lg w-full text-center space-y-8">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="mx-auto w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4, duration: 0.4 }}
+            >
+              <Eye className="w-10 h-10 text-primary" />
+            </motion.div>
+          </motion.div>
 
           <div className="space-y-4">
-            <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight text-foreground">
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
+              className="text-3xl sm:text-4xl font-extrabold leading-tight text-foreground"
+            >
               Descubra os sinais que seu filho autista não verbal já dá no dia a dia
-            </h1>
-            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5, duration: 0.6, ease: "easeOut" }}
+              className="text-muted-foreground text-base sm:text-lg leading-relaxed"
+            >
               Responda algumas perguntas rápidas e veja se você está conseguindo identificar os sinais, necessidades e formas de comunicação que muitas vezes passam despercebidos.
-            </p>
+            </motion.p>
           </div>
 
-          <Button variant="quiz" size="lg" className="w-full py-6 text-lg rounded-xl" onClick={handleStart}>
-            Começar análise gratuita
-            <ChevronRight className="w-5 h-5 ml-1" />
-          </Button>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
+          >
+            <Button variant="quiz" size="lg" className="w-full py-6 text-lg rounded-xl" onClick={handleStart}>
+              Começar análise gratuita
+              <ChevronRight className="w-5 h-5 ml-1" />
+            </Button>
+          </motion.div>
 
-          <div className="flex items-center justify-center gap-2 text-muted-foreground text-sm">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.9, duration: 0.5 }}
+            className="flex items-center justify-center gap-2 text-muted-foreground text-sm"
+          >
             <MessageCircleHeart className="w-4 h-4 text-primary" />
             <span>Leva menos de 1 minuto · 100% gratuito</span>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     );
   }
