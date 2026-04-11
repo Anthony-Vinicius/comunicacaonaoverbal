@@ -147,6 +147,10 @@ export default function Quiz() {
     setStep("quiz");
   };
 
+  const handleFinalLoadingComplete = () => {
+    setStep("result");
+  };
+
   if (step === "landing") {
     return (
       <div className="min-h-screen flex items-center justify-center px-4 overflow-hidden">
