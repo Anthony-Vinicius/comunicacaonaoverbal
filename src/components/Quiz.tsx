@@ -4,6 +4,7 @@ import { Eye, MessageCircleHeart, ChevronRight, Brain, Sparkles } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import LoadingAnalysis from "@/components/LoadingAnalysis";
+import FinalLoading from "@/components/FinalLoading";
 
 const questions = [
   {
