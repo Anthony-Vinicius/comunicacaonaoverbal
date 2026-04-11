@@ -209,6 +209,10 @@ export default function Quiz() {
     );
   }
 
+  if (step === "loading") {
+    return <LoadingAnalysis ageIndex={ageAnswer} onComplete={handleLoadingComplete} />;
+  }
+
   if (step === "result") {
     return (
       <div className="min-h-screen flex items-center justify-center px-4">
