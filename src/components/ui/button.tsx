@@ -15,6 +15,9 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        quiz: "bg-primary text-primary-foreground font-bold text-lg hover:bg-primary/90 shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/30 hover:scale-[1.02]",
+        option: "bg-card text-card-foreground border border-border hover:border-primary/50 hover:bg-muted text-left justify-start h-auto py-4 px-5 font-medium transition-all",
+        optionSelected: "bg-primary/15 text-foreground border-2 border-primary text-left justify-start h-auto py-4 px-5 font-medium transition-all",
       },
       size: {
         default: "h-10 px-4 py-2",
