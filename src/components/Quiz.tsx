@@ -4,6 +4,7 @@ import { Eye, MessageCircleHeart, ChevronRight, Brain, Sparkles } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import LoadingAnalysis from "@/components/LoadingAnalysis";
+import FinalLoading from "@/components/FinalLoading";
 
 const questions = [
   {
@@ -115,7 +116,7 @@ const fadeSlide = {
 };
 
 export default function Quiz() {
-  const [step, setStep] = useState<"landing" | "quiz" | "loading" | "result">("landing");
+  const [step, setStep] = useState<"landing" | "quiz" | "loading" | "finalLoading" | "result">("landing");
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
@@ -134,7 +135,7 @@ export default function Quiz() {
         setAgeAnswer(idx);
         setStep("loading");
       } else if (current + 1 >= questions.length) {
-        setStep("result");
+        setStep("finalLoading");
       } else {
         setCurrent((c) => c + 1);
       }
@@ -144,6 +145,10 @@ export default function Quiz() {
   const handleLoadingComplete = () => {
     setCurrent((c) => c + 1);
     setStep("quiz");
+  };
+
+  const handleFinalLoadingComplete = () => {
+    setStep("result");
   };
 
   if (step === "landing") {
@@ -211,6 +216,10 @@ export default function Quiz() {
 
   if (step === "loading") {
     return <LoadingAnalysis ageIndex={ageAnswer} onComplete={handleLoadingComplete} />;
+  }
+
+  if (step === "finalLoading") {
+    return <FinalLoading answers={answers} onComplete={handleFinalLoadingComplete} />;
   }
 
   if (step === "result") {
