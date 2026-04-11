@@ -135,7 +135,7 @@ export default function Quiz() {
         setAgeAnswer(idx);
         setStep("loading");
       } else if (current + 1 >= questions.length) {
-        setStep("result");
+        setStep("finalLoading");
       } else {
         setCurrent((c) => c + 1);
       }
