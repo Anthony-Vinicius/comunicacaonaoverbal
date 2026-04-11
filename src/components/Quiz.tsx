@@ -116,7 +116,7 @@ const fadeSlide = {
 };
 
 export default function Quiz() {
-  const [step, setStep] = useState<"landing" | "quiz" | "loading" | "result">("landing");
+  const [step, setStep] = useState<"landing" | "quiz" | "loading" | "finalLoading" | "result">("landing");
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
