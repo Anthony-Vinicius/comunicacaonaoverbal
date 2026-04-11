@@ -115,24 +115,35 @@ const fadeSlide = {
 };
 
 export default function Quiz() {
-  const [step, setStep] = useState<"landing" | "quiz" | "result">("landing");
+  const [step, setStep] = useState<"landing" | "quiz" | "loading" | "result">("landing");
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
+  const [ageAnswer, setAgeAnswer] = useState(0);
 
   const handleStart = () => setStep("quiz");
 
   const handleSelect = (idx: number) => {
     setSelected(idx);
     setTimeout(() => {
-      setAnswers((prev) => [...prev, idx]);
+      const newAnswers = [...answers, idx];
+      setAnswers(newAnswers);
       setSelected(null);
-      if (current + 1 >= questions.length) {
+      // After question 2 (index 1), show loading screen
+      if (current === 1) {
+        setAgeAnswer(idx);
+        setStep("loading");
+      } else if (current + 1 >= questions.length) {
         setStep("result");
       } else {
         setCurrent((c) => c + 1);
       }
     }, 400);
+  };
+
+  const handleLoadingComplete = () => {
+    setCurrent((c) => c + 1);
+    setStep("quiz");
   };
 
   if (step === "landing") {
