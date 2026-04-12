@@ -89,16 +89,13 @@ const painPoints = [
 const CTAButton = ({ text = "QUERO TRANSFORMAR A COMUNICAÇÃO COM MEU FILHO AGORA" }: { text?: string }) => (
   <div className="flex flex-col items-center gap-3">
     <Button
-      className="w-full max-w-lg text-white font-bold text-base sm:text-lg px-8 py-7 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
+      className="w-full max-w-lg text-white font-bold text-base sm:text-lg px-8 py-7 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] whitespace-normal text-center leading-tight"
       style={{ background: "#FF6B00" }}
       onClick={() => window.open("#link-de-pagamento", "_blank")}
     >
       {text}
-      <ArrowRight className="w-5 h-5 ml-2" />
+      <ArrowRight className="w-5 h-5 ml-2 shrink-0" />
     </Button>
-    <span className="text-xs opacity-60" style={{ color: "#1F2937" }}>
-      🔗 Link de pagamento será colocado aqui
-    </span>
   </div>
 );
 
