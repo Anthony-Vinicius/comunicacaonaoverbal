@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Eye, MessageCircleHeart, ChevronRight, Brain, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -116,6 +117,7 @@ const fadeSlide = {
 };
 
 export default function Quiz() {
+  const navigate = useNavigate();
   const [step, setStep] = useState<"landing" | "quiz" | "loading" | "finalLoading" | "result">("landing");
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -254,7 +256,7 @@ export default function Quiz() {
             </p>
           </div>
 
-          <Button variant="quiz" size="lg" className="w-full py-6 text-lg rounded-xl">
+          <Button variant="quiz" size="lg" className="w-full py-6 text-lg rounded-xl" onClick={() => navigate("/oferta")}>
             Quero acessar o método
             <ChevronRight className="w-5 h-5 ml-1" />
           </Button>
