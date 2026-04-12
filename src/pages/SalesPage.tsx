@@ -44,7 +44,7 @@ const modules = [
 ];
 
 const bonuses = [
-  { icon: Play, title: "7 Vídeos de 6 Minutos", desc: "Um vídeo prático para cada módulo — direto ao ponto, sem enrolação", highlight: true },
+  { icon: Play, title: "7 Vídeos Práticos", desc: "Um vídeo prático para cada módulo — direto ao ponto, sem enrolação", highlight: true },
   { icon: CheckCircle2, title: "Checklist \"Primeiros 7 Dias de Comunicação\"", desc: "Um guia passo a passo para aplicar o método desde o primeiro dia" },
   { icon: Layout, title: "Modelos Editáveis de Pranchas de Comunicação", desc: "Pranchas visuais prontas para usar e adaptar à realidade do seu filho" },
   { icon: Users, title: "Acesso ao Grupo de Pais", desc: "Uma comunidade acolhedora de pais que estão passando pelo mesmo caminho" },
@@ -209,7 +209,7 @@ export default function SalesPage() {
 
           <FadeInSection delay={0.1}>
             <p className="text-base sm:text-lg leading-relaxed opacity-80 max-w-2xl mx-auto">
-              O método prático com <strong>7 módulos</strong> (ebook + vídeo de 6 minutos cada) criado para pais que têm pouco tempo e precisam de <strong>resultados reais no dia a dia</strong>.
+              O método prático com <strong>7 módulos</strong> (ebook + vídeo) criado para pais que têm pouco tempo e precisam de <strong>resultados reais no dia a dia</strong>.
             </p>
           </FadeInSection>
         </div>
@@ -399,7 +399,7 @@ export default function SalesPage() {
               <div className="space-y-2 text-left max-w-xs mx-auto">
                 {[
                   "7 módulos completos (ebook)",
-                  "7 vídeos práticos de 6 minutos",
+                  "7 vídeos práticos",
                   "Checklist dos primeiros 7 dias",
                   "Pranchas de comunicação editáveis",
                   "Acesso ao grupo de pais",
