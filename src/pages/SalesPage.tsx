@@ -47,7 +47,7 @@ const bonuses = [
   { icon: Play, title: "7 Vídeos Práticos", desc: "Um vídeo prático para cada módulo — direto ao ponto, sem enrolação", highlight: true },
   { icon: CheckCircle2, title: "Checklist \"Primeiros 7 Dias de Comunicação\"", desc: "Um guia passo a passo para aplicar o método desde o primeiro dia" },
   { icon: Layout, title: "Modelos Editáveis de Pranchas de Comunicação", desc: "Pranchas visuais prontas para usar e adaptar à realidade do seu filho" },
-  { icon: Users, title: "Acesso ao Grupo de Pais", desc: "Uma comunidade acolhedora de pais que estão passando pelo mesmo caminho" },
+  
 ];
 
 const testimonials = [
@@ -402,7 +402,7 @@ export default function SalesPage() {
                   "7 vídeos práticos",
                   "Checklist dos primeiros 7 dias",
                   "Pranchas de comunicação editáveis",
-                  "Acesso ao grupo de pais",
+                  
                   "Garantia de 15 dias",
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-2 text-sm">
