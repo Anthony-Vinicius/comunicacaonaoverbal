@@ -155,7 +155,7 @@ export default function Quiz() {
 
   if (step === "landing") {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 overflow-hidden">
+      <div className="min-h-screen flex items-center justify-center px-4 overflow-hidden" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)" }}>
         <div className="max-w-lg w-full text-center space-y-8">
           <motion.div
             initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
