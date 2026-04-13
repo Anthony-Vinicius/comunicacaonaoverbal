@@ -269,7 +269,7 @@ export default function Quiz() {
   const progress = ((current) / questions.length) * 100;
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4">
+    <div className="min-h-screen flex flex-col items-center justify-center px-4" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)" }}>
       <div className="max-w-lg w-full space-y-6">
         <div className="space-y-2">
           <div className="flex justify-between text-sm text-muted-foreground">
