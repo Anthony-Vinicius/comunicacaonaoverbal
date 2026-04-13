@@ -226,7 +226,7 @@ export default function Quiz() {
 
   if (step === "result") {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)" }}>
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
