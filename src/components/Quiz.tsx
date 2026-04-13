@@ -155,20 +155,21 @@ export default function Quiz() {
 
   if (step === "landing") {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 overflow-hidden" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)" }}>
+      <div className="min-h-screen flex items-center justify-center px-4 overflow-hidden" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)", fontFamily: "'Poppins', 'Plus Jakarta Sans', sans-serif", color: "#1a2332" }}>
         <div className="max-w-lg w-full text-center space-y-8">
           <motion.div
             initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="mx-auto w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center"
+            className="mx-auto w-20 h-20 rounded-2xl flex items-center justify-center"
+            style={{ background: "rgba(0,196,180,0.1)" }}
           >
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4, duration: 0.4 }}
             >
-              <Eye className="w-10 h-10 text-primary" />
+              <Eye className="w-10 h-10" style={{ color: "#00C4B4" }} />
             </motion.div>
           </motion.div>
 
@@ -177,7 +178,8 @@ export default function Quiz() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
-              className="text-3xl sm:text-4xl font-extrabold leading-tight text-foreground"
+              className="text-3xl sm:text-4xl font-extrabold leading-tight"
+              style={{ color: "#1a2332" }}
             >
               Descubra os sinais que seu filho autista não verbal já dá no dia a dia
             </motion.h1>
@@ -185,7 +187,8 @@ export default function Quiz() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.6, ease: "easeOut" }}
-              className="text-muted-foreground text-base sm:text-lg leading-relaxed"
+              className="text-base sm:text-lg leading-relaxed"
+              style={{ color: "#4a5568" }}
             >
               Responda algumas perguntas rápidas e veja se você está conseguindo identificar os sinais, necessidades e formas de comunicação que muitas vezes passam despercebidos.
             </motion.p>
@@ -206,9 +209,10 @@ export default function Quiz() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.5 }}
-            className="flex items-center justify-center gap-2 text-muted-foreground text-sm"
+            className="flex items-center justify-center gap-2 text-sm"
+            style={{ color: "#718096" }}
           >
-            <MessageCircleHeart className="w-4 h-4 text-primary" />
+            <MessageCircleHeart className="w-4 h-4" style={{ color: "#00C4B4" }} />
             <span>Leva menos de 1 minuto · 100% gratuito</span>
           </motion.div>
         </div>
@@ -226,32 +230,32 @@ export default function Quiz() {
 
   if (step === "result") {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)" }}>
+      <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)", fontFamily: "'Poppins', 'Plus Jakarta Sans', sans-serif", color: "#1a2332" }}>
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
           className="max-w-lg w-full text-center space-y-8"
         >
-          <div className="mx-auto w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center">
-            <Sparkles className="w-10 h-10 text-primary" />
+          <div className="mx-auto w-20 h-20 rounded-2xl flex items-center justify-center" style={{ background: "rgba(0,196,180,0.1)" }}>
+            <Sparkles className="w-10 h-10" style={{ color: "#00C4B4" }} />
           </div>
 
           <div className="space-y-4">
-            <h2 className="text-3xl font-extrabold text-foreground">
+            <h2 className="text-3xl font-extrabold" style={{ color: "#1a2332" }}>
               Sua análise está pronta!
             </h2>
-            <p className="text-muted-foreground text-lg leading-relaxed">
+            <p className="text-lg leading-relaxed" style={{ color: "#4a5568" }}>
               Com base nas suas respostas, identificamos pontos importantes sobre a comunicação do seu filho(a). Você pode estar deixando passar sinais valiosos no dia a dia.
             </p>
           </div>
 
-          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 text-left">
+          <div className="rounded-2xl p-6 space-y-4 text-left" style={{ background: "#FFFFFF", border: "1px solid #E2E8F0" }}>
             <div className="flex items-center gap-3">
-              <Brain className="w-6 h-6 text-primary" />
-              <span className="font-semibold text-foreground">Próximo passo recomendado</span>
+              <Brain className="w-6 h-6" style={{ color: "#00C4B4" }} />
+              <span className="font-semibold" style={{ color: "#1a2332" }}>Próximo passo recomendado</span>
             </div>
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            <p className="text-sm leading-relaxed" style={{ color: "#4a5568" }}>
               Acesse o método completo para aprender a identificar e responder aos sinais do seu filho(a), reduzir crises e melhorar a conexão no dia a dia.
             </p>
           </div>
@@ -269,35 +273,40 @@ export default function Quiz() {
   const progress = ((current) / questions.length) * 100;
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)" }}>
+    <div className="min-h-screen flex flex-col items-center justify-center px-4" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)", fontFamily: "'Poppins', 'Plus Jakarta Sans', sans-serif", color: "#1a2332" }}>
       <div className="max-w-lg w-full space-y-6">
         <div className="space-y-2">
-          <div className="flex justify-between text-sm text-muted-foreground">
+          <div className="flex justify-between text-sm" style={{ color: "#718096" }}>
             <span>Pergunta {current + 1} de {questions.length}</span>
             <span>{Math.round(progress)}%</span>
           </div>
-          <Progress value={progress} className="h-2 bg-muted [&>div]:bg-primary" />
+          <Progress value={progress} className="h-2" style={{ background: "#CBD5E0" }} />
         </div>
 
         <AnimatePresence mode="wait">
           <motion.div key={current} {...fadeSlide} className="space-y-5">
-            <h2 className="text-xl sm:text-2xl font-bold text-foreground leading-snug">
+            <h2 className="text-xl sm:text-2xl font-bold leading-snug" style={{ color: "#1a2332" }}>
               {question.q}
             </h2>
 
             <div className="space-y-3">
               {question.options.map((opt, idx) => (
-                <Button
+                <button
                   key={idx}
-                  variant={selected === idx ? "optionSelected" : "option"}
-                  className="w-full rounded-xl"
+                  className="w-full rounded-xl text-left flex items-center h-auto py-4 px-5 font-medium transition-all whitespace-normal border"
+                  style={{
+                    background: selected === idx ? "rgba(0,196,180,0.12)" : "#FFFFFF",
+                    borderColor: selected === idx ? "#00C4B4" : "#E2E8F0",
+                    borderWidth: selected === idx ? "2px" : "1px",
+                    color: "#1a2332",
+                  }}
                   onClick={() => handleSelect(idx)}
                 >
-                  <span className="mr-3 w-7 h-7 rounded-lg bg-muted flex items-center justify-center text-sm font-semibold text-muted-foreground shrink-0">
+                  <span className="mr-3 w-7 h-7 rounded-lg flex items-center justify-center text-sm font-semibold shrink-0" style={{ background: "#EDF2F7", color: "#718096" }}>
                     {String.fromCharCode(65 + idx)}
                   </span>
                   {opt}
-                </Button>
+                </button>
               ))}
             </div>
           </motion.div>
