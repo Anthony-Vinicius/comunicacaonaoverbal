@@ -91,7 +91,7 @@ const CTAButton = ({ text = "QUERO TRANSFORMAR A COMUNICAÇÃO COM MEU FILHO AGO
     <Button
       className="w-full max-w-lg text-white font-bold text-base sm:text-lg px-8 py-7 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] whitespace-normal text-center leading-tight"
       style={{ background: "#FF6B00" }}
-      onClick={() => window.open("#link-de-pagamento", "_blank")}
+      onClick={() => window.open("https://pay.wiapy.com/s9Uxg99EW1", "_blank")}
     >
       {text}
       <ArrowRight className="w-5 h-5 ml-2 shrink-0" />
@@ -373,6 +373,7 @@ export default function SalesPage() {
 
       {/* PRICE */}
       <section
+        id="preco"
         className="px-4 py-16 sm:py-24"
         style={{ background: "linear-gradient(180deg, #E6F4FF 0%, #F8FBFF 100%)" }}
       >

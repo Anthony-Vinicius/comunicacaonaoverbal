@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Eye, MessageCircleHeart, ChevronRight, Brain, Sparkles } from "lucide-react";
+import { MessageCircleHeart, ChevronRight, Brain, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import LoadingAnalysis from "@/components/LoadingAnalysis";
 import FinalLoading from "@/components/FinalLoading";
+import heroMomChild from "@/assets/hero-mom-child.png";
 
 const questions = [
   {
@@ -155,22 +156,33 @@ export default function Quiz() {
 
   if (step === "landing") {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 overflow-hidden" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)", fontFamily: "'Poppins', 'Plus Jakarta Sans', sans-serif", color: "#1a2332" }}>
-        <div className="max-w-lg w-full text-center space-y-8">
+      <div className="min-h-screen flex items-center justify-center px-4 overflow-hidden relative" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)", fontFamily: "'Poppins', 'Plus Jakarta Sans', sans-serif", color: "#1a2332" }}>
+        {/* Puzzle piece outlines in background */}
+        <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.07]" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 40 h20 v-10 a10 10 0 0 1 20 0 v10 h20 v20 h10 a10 10 0 0 1 0 20 h-10 v20 h-20 v10 a10 10 0 0 1-20 0 v-10 h-20 z" fill="none" stroke="#00C4B4" strokeWidth="2" transform="translate(20, 60)"/>
+          <path d="M60 40 h20 v-10 a10 10 0 0 1 20 0 v10 h20 v20 h10 a10 10 0 0 1 0 20 h-10 v20 h-20 v10 a10 10 0 0 1-20 0 v-10 h-20 z" fill="none" stroke="#00C4B4" strokeWidth="2" transform="translate(280, 20) rotate(15)"/>
+          <path d="M60 40 h20 v-10 a10 10 0 0 1 20 0 v10 h20 v20 h10 a10 10 0 0 1 0 20 h-10 v20 h-20 v10 a10 10 0 0 1-20 0 v-10 h-20 z" fill="none" stroke="#00C4B4" strokeWidth="2" transform="translate(500, 120) rotate(-10)"/>
+          <path d="M60 40 h20 v-10 a10 10 0 0 1 20 0 v10 h20 v20 h10 a10 10 0 0 1 0 20 h-10 v20 h-20 v10 a10 10 0 0 1-20 0 v-10 h-20 z" fill="none" stroke="#00C4B4" strokeWidth="2" transform="translate(100, 500) rotate(25)"/>
+          <path d="M60 40 h20 v-10 a10 10 0 0 1 20 0 v10 h20 v20 h10 a10 10 0 0 1 0 20 h-10 v20 h-20 v10 a10 10 0 0 1-20 0 v-10 h-20 z" fill="none" stroke="#00C4B4" strokeWidth="2" transform="translate(400, 450) rotate(-20)"/>
+          <path d="M60 40 h20 v-10 a10 10 0 0 1 20 0 v10 h20 v20 h10 a10 10 0 0 1 0 20 h-10 v20 h-20 v10 a10 10 0 0 1-20 0 v-10 h-20 z" fill="none" stroke="#00C4B4" strokeWidth="2" transform="translate(700, 300) rotate(30)"/>
+          <path d="M60 40 h20 v-10 a10 10 0 0 1 20 0 v10 h20 v20 h10 a10 10 0 0 1 0 20 h-10 v20 h-20 v10 a10 10 0 0 1-20 0 v-10 h-20 z" fill="none" stroke="#00C4B4" strokeWidth="2" transform="translate(900, 80) rotate(-5)"/>
+          <path d="M60 40 h20 v-10 a10 10 0 0 1 20 0 v10 h20 v20 h10 a10 10 0 0 1 0 20 h-10 v20 h-20 v10 a10 10 0 0 1-20 0 v-10 h-20 z" fill="none" stroke="#00C4B4" strokeWidth="2" transform="translate(1100, 400) rotate(12)"/>
+        </svg>
+
+        <div className="max-w-lg w-full text-center space-y-6 relative z-10">
           <motion.div
-            initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="mx-auto w-20 h-20 rounded-2xl flex items-center justify-center"
-            style={{ background: "rgba(0,196,180,0.1)" }}
+            className="mx-auto"
           >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4, duration: 0.4 }}
-            >
-              <Eye className="w-10 h-10" style={{ color: "#00C4B4" }} />
-            </motion.div>
+            <img
+              src={heroMomChild}
+              alt="Mãe feliz se comunicando com seu filho autista"
+              width={800}
+              height={800}
+              className="w-48 h-48 sm:w-56 sm:h-56 mx-auto object-contain rounded-2xl"
+            />
           </motion.div>
 
           <div className="space-y-4">
@@ -260,7 +272,7 @@ export default function Quiz() {
             </p>
           </div>
 
-          <Button variant="quiz" size="lg" className="w-full py-6 text-lg rounded-xl" onClick={() => navigate("/oferta")}>
+          <Button variant="quiz" size="lg" className="w-full py-6 text-lg rounded-xl" onClick={() => navigate("/oferta#preco")}>
             Quero acessar o método
             <ChevronRight className="w-5 h-5 ml-1" />
           </Button>
