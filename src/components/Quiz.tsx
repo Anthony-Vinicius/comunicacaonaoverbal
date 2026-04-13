@@ -155,7 +155,7 @@ export default function Quiz() {
 
   if (step === "landing") {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 overflow-hidden">
+      <div className="min-h-screen flex items-center justify-center px-4 overflow-hidden" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)" }}>
         <div className="max-w-lg w-full text-center space-y-8">
           <motion.div
             initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
@@ -226,7 +226,7 @@ export default function Quiz() {
 
   if (step === "result") {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)" }}>
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -269,7 +269,7 @@ export default function Quiz() {
   const progress = ((current) / questions.length) * 100;
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4">
+    <div className="min-h-screen flex flex-col items-center justify-center px-4" style={{ background: "linear-gradient(180deg, #F8FBFF 0%, #E6F4FF 100%)" }}>
       <div className="max-w-lg w-full space-y-6">
         <div className="space-y-2">
           <div className="flex justify-between text-sm text-muted-foreground">
