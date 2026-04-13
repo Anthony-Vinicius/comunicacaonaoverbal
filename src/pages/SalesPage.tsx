@@ -373,6 +373,7 @@ export default function SalesPage() {
 
       {/* PRICE */}
       <section
+        id="preco"
         className="px-4 py-16 sm:py-24"
         style={{ background: "linear-gradient(180deg, #E6F4FF 0%, #F8FBFF 100%)" }}
       >
